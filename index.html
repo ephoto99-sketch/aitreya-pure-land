@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>彌勒淨土：兜率與龍華</title>
+<meta name="claude:search" content="An interactive Buddhist learning site about Maitreya's Pure Land: a rotatable 3D Tushita inner court with forty-nine jeweled palaces and a 3D Dragon-Flower tree scene. Visitors follow a nine-stop story journey from the ascent to Tushita to the three Dragon-Flower assemblies, play with a time hourglass comparing heaven and human years, read the practices for rebirth, and answer scenario quiz questions. A visitor can enter a name and choose 乾道, 坤道, boy, girl or none, then then either follow a guide deity through the inner court or walk on their own to Maitreya and each of the five great gods and ask them questions, with answers that use the visitor's name. Deep plum night sky with gold and lotus pink.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#130c20);--ink:light-dark(#23173a,#f1eaff);--soft:light-dark(#5b4d72,#bfb2d8);--card:light-dark(#fff,#1d1430);--line:light-dark(#e6dcef,#33264b);--plum:#24143b;--gold:#e2b857;--goldd:light-dark(#9a6b10,#e2b857);--lotus:#ff7f9e;--lotusd:light-dark(#c2335a,#ff8fab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.15;margin:0 0 .4em}
+h2{font-size:clamp(28px,5vw,44px)}
+section{padding:64px 16px}.wrap{max-width:1200px;margin:0 auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 18px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--lotus);outline-offset:2px}
+.lead{color:var(--soft);max-width:62ch}
+.src{font-size:13.5px;color:var(--soft)}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--plum);color:#f3eaff;display:flex;gap:4px;align-items:center;padding:6px 12px;overflow-x:auto;white-space:nowrap}
+nav b{flex:none;font-family:"Noto Serif TC",serif;color:var(--gold);margin-right:10px;font-size:18px}
+nav a{color:#e9dcff;text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px;flex:none}
+nav a:hover{background:#ffffff18}
+#go{margin-left:auto;flex:none;background:var(--gold);color:#24143b;border-color:var(--gold);font-size:14px;font-weight:700}
+#snd{margin-left:6px;background:transparent;color:var(--gold);border-color:#e2b85766;flex:none;font-size:14px}
+</style>
+<nav aria-label="章節">
+<b>彌勒淨土</b>
+<a href="#tusita">兜率內院</a><a href="#journey">故事旅程</a><a href="#time">時間沙漏</a><a href="#practice">往生修持</a><a href="#quiz">情境問答</a>
+<button id="go">我要進入</button><button id="snd" aria-pressed="false">♪ 配樂</button>
+</nav>
+
+<style>
+#tusita{background:var(--plum);color:#f3eaff;padding:0}
+.stage{position:relative;height:min(68vh,640px);min-height:420px;overflow:hidden}
+#cv{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.title{position:absolute;left:16px;top:18px;max-width:min(520px,80%);pointer-events:none;text-shadow:0 2px 18px #000a}
+.title h1{font-size:clamp(32px,6vw,52px);color:#fff4d6;line-height:1.05}
+.title p{margin:0;color:#e4d6ff;font-size:15.5px}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);font-family:"Noto Serif TC",serif;font-size:20px;background:var(--plum);transition:opacity .8s}
+.hs{position:absolute;left:0;top:0;transform:translate(-50%,-50%);min-height:36px;padding:4px 12px;font-size:13.5px;background:#1a0f2ccc;color:#fff4d6;border:1px solid #e2b857aa;white-space:nowrap;backdrop-filter:blur(4px)}
+.hs:hover,.hs.on{background:var(--gold);color:#24143b}
+.sw{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.sw button{background:#1a0f2cdd;color:#f3eaff;border-color:#ffffff33;font-size:14.5px}
+.sw button[aria-pressed=true]{background:var(--gold);color:#24143b;border-color:var(--gold)}
+.hint{position:absolute;left:16px;bottom:16px;font-size:13px;color:#cbb9ee;pointer-events:none}
+.panel{padding:22px 16px 34px;border-top:1px solid #ffffff1a}
+.panel .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:start}
+.panel h3{font-size:26px;color:var(--gold)}
+.panel p{margin:0 0 .6em;color:#eadfff}
+.panel .src{color:#bba8dd}
+@media(max-width:760px){.panel .wrap{grid-template-columns:minmax(0,1fr)}.hint{display:none}}
+.cer .hs,.cer .sw,.cer .hint{display:none!important}.cer .title{opacity:0}.title{transition:opacity .6s}
+.ov{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:#12091fcc;backdrop-filter:blur(3px);overflow:auto;z-index:5}
+.ov[hidden],#dlg[hidden],#me[hidden]{display:none}
+.box{width:min(460px,100%);background:#1f1335f2;border:1px solid #e2b85788;border-radius:22px;padding:22px;color:#f3eaff}
+.box h2{font-size:clamp(24px,5vw,32px);color:#fff4d6}
+.box p{margin:0 0 14px;color:#dccdf7;font-size:15px}
+.box label{display:block;font-size:14px;color:#cbb9ee}
+.box input[type=text]{width:100%;margin-top:6px;font:inherit;font-size:17px;min-height:46px;border-radius:12px;border:1px solid #e2b85799;background:#140b24;color:#fff;padding:8px 14px}
+.box fieldset{border:0;padding:0;margin:14px 0 0}.box legend{font-size:14px;color:#cbb9ee;padding:0;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{color:#f3eaff;font-size:15px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:42px;padding:6px 16px;border-radius:999px;border:1px solid #ffffff33;cursor:pointer}
+.chips input:checked+span{background:var(--gold);color:#24143b;border-color:var(--gold);font-weight:700}
+.chips input:focus-visible+span{outline:3px solid var(--lotus);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.row button{background:#ffffff14;color:#fff;border-color:#ffffff33}
+.row .pri{background:var(--gold);color:#24143b;border-color:var(--gold);font-weight:700}
+.box small{display:block;margin-top:10px;color:#cbb9ee;min-height:1.2em}
+.box .k{color:var(--lotus);font-size:14px;font-weight:700}
+#dlg{position:absolute;left:12px;right:12px;bottom:12px;max-width:760px;margin:0 auto;background:#1a0f2ceb;border:1px solid #e2b85799;border-radius:18px;padding:14px 16px;color:#f3eaff;z-index:4}
+#dlg .who{display:flex;align-items:center;gap:8px;font-family:"Noto Serif TC",serif;color:var(--gold);font-size:18px;font-weight:700}
+#dlg .who i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 12px currentColor}
+#dX{margin:6px 0 8px;font-size:16.5px;line-height:1.7;min-height:3.4em}
+.dQ{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.dQ:empty{display:none}.dQ button{min-height:40px;font-size:14.5px;background:#ffffff10;color:#fff4d6;border-color:#e2b85788;padding:6px 14px}.dQ button.done{color:#bfa9e6;border-color:#ffffff26}
+.dB{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.dB button{min-height:40px;font-size:14.5px;background:#ffffff14;color:#fff;border-color:#ffffff33}
+.dB .pri{background:var(--gold);color:#24143b;border-color:var(--gold);font-weight:700}
+#me{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:none;background:var(--lotus);color:#2a0d18;font-weight:700;font-size:13.5px;padding:3px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 0 16px #ff7f9e99}
+</style>
+<section id="tusita">
+<div class="stage" id="stage">
+<canvas id="cv" aria-label="可拖曳旋轉的 3D 兜率內院與龍華樹場景"></canvas>
+<div class="title"><h1>兜率內院・龍華三會</h1><p>一生補處的彌勒菩薩，此刻在兜率天說法；將來下生人間，於龍華樹下成佛。</p></div>
+<div id="hsl"></div>
+<div class="hint">拖曳旋轉・滾輪或雙指縮放・點選金色標籤</div>
+<div class="sw" role="group" aria-label="切換場景"><button id="bUp" aria-pressed="true">上生・兜率</button><button id="bDown" aria-pressed="false">下生・龍華</button></div>
+<div id="me" hidden></div>
+<div id="dlg" hidden><div class="who"><i id="dC"></i><span id="dW"></span></div><p id="dX" aria-live="polite"></p><div class="dQ" id="dQ"></div><div class="dB"><button id="dT" aria-pressed="false">朗讀：關</button><button id="dS">跳過</button><button class="pri" id="dN">繼續 →</button></div></div>
+<div class="ov" id="entry" hidden role="dialog" aria-label="進入兜率內院"><div class="box">
+<h2>進入兜率內院</h2>
+<p>寫下你的名字，乘一朵蓮花進入內院。可以讓引導天子帶你參訪，也可以自己走去拜見彌勒菩薩與五大神，親口發問。</p>
+<label>你的名字<input type="text" id="eN" maxlength="12" autocomplete="off" placeholder="例如：妙音"></label>
+<fieldset><legend>身分</legend><div class="chips">
+<label><input type="radio" name="g" value="乾道"><span>乾道</span></label>
+<label><input type="radio" name="g" value="坤道"><span>坤道</span></label>
+<label><input type="radio" name="g" value="男孩"><span>男孩</span></label>
+<label><input type="radio" name="g" value="女孩"><span>女孩</span></label>
+<label><input type="radio" name="g" value="無" checked><span>無</span></label>
+</div></fieldset>
+<div class="row"><button type="button" class="pri" id="eGo">跟著引導天子走</button><button type="button" class="pri" id="eSelf">我自己走去問</button><button type="button" id="eX">先自由參觀</button></div>
+</div></div>
+<div class="ov" id="fin" hidden><div class="box">
+<div class="k">兜率內院・來訪</div><h2 id="fN"></h2><p id="fT"></p>
+<div class="row"><button class="pri" id="fL">看龍華三會</button><button id="fC">複製祝福</button><button id="fR">換人進入</button></div><small id="fM" aria-live="polite"></small>
+</div></div>
+<div id="load">正在展開兜率內院…</div>
+</div>
+<div class="panel"><div class="wrap">
+<div><h3 id="pT">兜率內院</h3><div class="src" id="pS">《佛說觀彌勒菩薩上生兜率天經》</div></div>
+<div><p id="pX">兜率天是欲界第四天。天的外院是天人享受福報之處，內院則是一生補處菩薩的淨土。點選畫面上的金色標籤，逐一認識內院的莊嚴。</p></div>
+</div></div>
+</section>
+
+<style>
+#journey{background:linear-gradient(var(--bg),var(--bg))}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:8px 2px 18px;scrollbar-width:thin}
+.st{flex:0 0 min(560px,88%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column}
+.st .n{font-family:"Noto Serif TC",serif;color:var(--lotusd);font-size:15px;font-weight:700}
+.st h3{font-size:26px}
+.st p{margin:0 0 .8em}
+.st q{display:block;border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:6px 0 12px;font-family:"Noto Serif TC",serif;color:var(--soft);quotes:none}
+.st .go{margin-top:auto;align-self:flex-start;background:var(--plum);color:#fff4d6;border-color:var(--plum)}
+.ctl{display:flex;gap:8px;align-items:center;margin-top:6px}
+.ctl span{color:var(--soft);font-size:14px;margin-left:6px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 6px}
+.dots i{width:28px;height:6px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--gold)}
+</style>
+<section id="journey"><div class="wrap">
+<h2>從授記到龍華：九站旅程</h2>
+<p class="lead">左右滑動，一站一站走過彌勒菩薩「上生」與「下生」的經文故事。按「在 3D 中看」，上方場景會帶你飛到那一處。</p>
+<div class="dots" id="dots"></div>
+<div class="track" id="track" tabindex="0" aria-label="旅程卡片，可左右滑動"></div>
+<div class="ctl"><button id="prev" aria-label="上一站">← 上一站</button><button id="next" aria-label="下一站">下一站 →</button><span id="pos"></span></div>
+</div></section>
+
+<style>
+#time{background:var(--plum);color:#f3eaff}
+#time .lead{color:#d9caf5}
+.tg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:center}
+.glass{display:grid;gap:18px}
+.big{font-family:"Noto Serif TC",serif;font-size:clamp(34px,6vw,54px);color:var(--gold);line-height:1.05}
+.lab{font-size:14px;color:#cbb9ee}
+.bar{height:16px;border-radius:8px;background:#ffffff1c;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--lotus));transition:width .5s}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button{background:#ffffff14;color:#fff;border-color:#ffffff33;font-size:15px}
+.btns button.pri{background:var(--gold);color:#24143b;border-color:var(--gold)}
+.facts{display:grid;gap:12px}
+.fact{background:#ffffff10;border:1px solid #ffffff1f;border-radius:16px;padding:16px}
+.fact b{color:var(--gold);font-family:"Noto Serif TC",serif;font-size:20px;display:block}
+.fact p{margin:4px 0 0;color:#e5d9fb;font-size:15px}
+.ladder{display:grid;gap:6px;margin-top:8px}
+.ladder div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px}
+.ladder s{display:block;height:10px;border-radius:5px;background:#ffffff40;text-decoration:none}
+.ladder .me s{background:var(--gold)}
+@media(max-width:760px){.tg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="time"><div class="wrap">
+<h2>時間沙漏：兜率一日，人間四百年</h2>
+<p class="lead">依《俱舍論》，欲界諸天的一晝夜逐層加倍：四天王天是人間五十年，忉利天一百年，夜摩天兩百年，兜率天四百年。兜率天人壽四千歲，換算人間約五億七千六百萬年。</p>
+<div class="tg">
+<div class="glass">
+<div><div class="lab">兜率天已經過</div><div class="big" id="tT">0 日</div></div>
+<div><div class="lab">同一時間，人間已經過</div><div class="big" id="tH" style="color:#ffb3c4">0 年</div></div>
+<div><div class="bar"><i id="tB"></i></div><div class="lab" id="tP" style="margin-top:6px">彌勒菩薩在兜率天的四千天年：0%</div></div>
+<div class="btns"><button class="pri" id="t1">推進兜率一晝夜</button><button id="t2">推進兜率一年</button><button id="t3">推進兜率百年</button><button id="tA" aria-pressed="false">▶ 自動流轉</button><button id="t0">歸零</button></div>
+</div>
+<div class="facts">
+<div class="fact"><b>你的一生，在兜率天有多久？</b><p>人間活八十年，只是兜率天的 0.2 天，約四小時四十八分。彌勒內院一場說法還沒結束，人間已過了一輩子。</p></div>
+<div class="fact"><b>三種「下生時間」說法</b><p>依天壽換算約 5 億 7,600 萬年；《上生經》說「閻浮提歲數五十六億萬歲」；民間常說「五十六億七千萬年」。數字不同，是因為譯經用「億」的算法古今有別，經論也各有所本，但都是在說時間極其漫長。</p></div>
+<div class="fact"><b>欲界六天的一晝夜</b><div class="ladder" id="lad"></div></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.pc h3{font-size:22px;color:var(--goldd)}
+.pc p{margin:0 0 .6em}
+.pc .src{margin-top:8px}
+.vow{margin-top:26px;background:var(--plum);color:#fff4d6;border-radius:22px;padding:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.vow p{margin:0;font-family:"Noto Serif TC",serif;font-size:clamp(20px,3vw,26px);line-height:1.5}
+.vow small{display:block;font-family:"Noto Sans TC";font-size:14px;color:#cbb9ee;margin-top:6px}
+.vow button{background:var(--gold);color:#24143b;border-color:var(--gold);font-weight:700}
+#cnt{font-family:"Noto Serif TC",serif;color:var(--gold);font-size:18px;text-align:center}
+@media(max-width:600px){.vow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="practice"><div class="wrap">
+<h2>往生兜率：經中說的修持</h2>
+<p class="lead">《上生經》裡，佛陀為優波離說明怎樣的人能往生兜率內院。重點不在苦行，而在持戒、行善、憶念彌勒，並且發願。</p>
+<div class="pg" id="pg"></div>
+<div class="vow"><div><p>南無當來下生彌勒尊佛</p><small>經說聞名歡喜、恭敬禮拜，便與彌勒結下善緣。可以在這裡靜心稱念。</small></div><div><button id="nm">稱念一聲</button><div id="cnt">0</div></div></div>
+</div></section>
+
+<style>
+#quiz{background:light-dark(#f3ecf9,#1a1129)}
+.qz{max-width:760px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:20px}
+.qz .meta{display:flex;justify-content:space-between;color:var(--soft);font-size:14px}
+.qz h3{font-size:22px;margin:10px 0 16px;line-height:1.45}
+.op{display:grid;gap:10px}
+.op button{border-radius:14px;text-align:start;padding:12px 16px;line-height:1.5}
+.op button.ok{background:#2f8f5a;color:#fff;border-color:#2f8f5a}
+.op button.no{background:var(--lotusd);color:#fff;border-color:var(--lotusd)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;background:light-dark(#f7f1e3,#2a1f3d);display:none}
+.fb b{color:var(--goldd)}
+.qn{margin-top:14px;background:var(--plum);color:#fff4d6;border-color:var(--plum);display:none}
+</style>
+<section id="quiz"><div class="wrap">
+<h2>情境問答</h2>
+<p class="lead">遇到朋友問起、或聽到似是而非的說法，你會怎麼回答？八個生活情境，答完看解說。</p>
+<div class="qz" id="qz"><div class="meta"><span id="qi"></span><span id="qs"></span></div><h3 id="qq"></h3><div class="op" id="qo"></div><div class="fb" id="qf"></div><button class="qn" id="qn">下一題 →</button></div>
+</div></section>
+
+<style>
+footer{background:var(--plum);color:#d7c8f2;padding:40px 16px;font-size:14.5px}
+footer h3{color:var(--gold);font-size:20px}
+footer ul{margin:0;padding-left:1.2em}
+</style>
+<footer><div class="wrap">
+<h3>經典依據</h3>
+<ul>
+<li>《佛說觀彌勒菩薩上生兜率天經》，劉宋・沮渠京聲譯（大正藏第 14 冊，No. 452）</li>
+<li>《佛說彌勒下生成佛經》，姚秦・鳩摩羅什譯（大正藏第 14 冊，No. 454）</li>
+<li>《佛說彌勒下生經》，西晉・竺法護譯（大正藏第 14 冊，No. 453）</li>
+<li>《阿毘達磨俱舍論》〈分別世品〉：欲界諸天晝夜與壽量</li>
+</ul>
+<p style="margin-top:14px">3D 場景為依經文意象所作的示意，不是實際的形貌；人數與尺寸皆為比例縮小。</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- content ---------- */
+const HS=[
+ {id:'hall',sc:'up',p:[0,9.6,0],t:'善法堂・彌勒菩薩',s:'《上生經》',x:'彌勒菩薩於七寶臺內、摩尼殿上的師子床座蓮花化生，結跏趺坐，晝夜六時為諸天子說不退轉地法輪之行。'},
+ {id:'p49',sc:'up',p:[15,4,6],t:'四十九重微妙寶宮',s:'《上生經》',x:'大神牢度跋提發弘誓願，額上自然出寶珠，寶珠光明迴旋空中，化為四十九重微妙寶宮，欄楯以摩尼寶合成。'},
+ {id:'wall',sc:'up',p:[-27,2.4,-6],t:'七重寶垣',s:'《上生經》',x:'一一寶宮有七重垣，一一垣以七寶所成；一一寶出五百億光明，一一光明中有五百億蓮華。'},
+ {id:'kings',sc:'up',p:[0,15,-21],t:'五大神',s:'《上生經》',x:'兜率天宮有五大神守護莊嚴：寶幢、花德、香音、喜樂、正音聲。他們以寶物、花雨、香雲、法音供養內院。'},
+ {id:'crown',sc:'up',p:[22,8,-14],t:'天子脫冠化宮',s:'《上生經》',x:'兜率天上五百萬億天子，各以天福力造作宮殿，並脫下自己的寶冠，發願供養一生補處菩薩，寶冠化作寶宮。'},
+ {id:'tree',sc:'down',p:[0,17,0],t:'龍華菩提樹',s:'《彌勒下生成佛經》',x:'彌勒出家當日，於龍華樹下成就無上正等正覺。此樹枝葉繁茂、花如龍頭，因此名為「龍華」。'},
+ {id:'r1',sc:'down',p:[14,1.6,4],t:'初會・九十六億',s:'《彌勒下生成佛經》',x:'龍華初會說法，九十六億人得阿羅漢果。內圈金點每一點代表一千萬人。'},
+ {id:'r2',sc:'down',p:[-19,1.6,7],t:'二會・九十四億',s:'《彌勒下生成佛經》',x:'第二大會，九十四億人得阿羅漢果。'},
+ {id:'r3',sc:'down',p:[6,1.6,-26],t:'三會・九十二億',s:'《彌勒下生成佛經》',x:'第三大會，九十二億人得阿羅漢果。三會所度，多是在釋迦佛法中種過善根的人。'},
+ {id:'city',sc:'down',p:[-34,6,-34],t:'翅頭末城',s:'《彌勒下生成佛經》',x:'彌勒下生之時，閻浮提地平如鏡，轉輪聖王蠰佉以正法治世，都城名翅頭末。人壽八萬四千歲，身心安樂。'}
+];
+const ST=[
+ {n:'第一站',t:'授記：十二年後',q:'此人從今十二年後命終，必得往生兜率陀天上。',x:'舍衛國祇樹給孤獨園中，優波離問佛：阿逸多（彌勒）將來成佛，命終後生在何處？佛陀當眾為彌勒授記，說他十二年後將往生兜率天。',sc:'up',cam:[0.6,0.55,78],hs:'hall'},
+ {n:'第二站',t:'天子脫冠，化作寶宮',q:'',x:'兜率天上五百萬億天子，聽說一生補處菩薩將來，各以天福力造作宮殿，脫下頭上寶冠發願供養。寶冠化成無數寶宮，宮外有七重寶垣、寶樹行列。',sc:'up',cam:[0.9,0.4,52],hs:'crown'},
+ {n:'第三站',t:'牢度跋提發願',q:'若我福德應為彌勒菩薩造善法堂，令我額上自然出珠。',x:'這時有一位大神名叫牢度跋提，禮敬十方佛後發弘誓願。願成之時，額上出寶珠，光明化為四十九重微妙寶宮。',sc:'up',cam:[1.8,0.42,44],hs:'p49'},
+ {n:'第四站',t:'蓮花化生',q:'',x:'十二年後，彌勒在本生處劫波利村結跏趺坐，如入滅定。命終後，在兜率天七寶臺內、摩尼殿上的師子床座忽然化生，於蓮花上結跏趺坐。',sc:'up',cam:[2.6,0.3,26],hs:'hall'},
+ {n:'第五站',t:'晝夜六時說法',q:'晝夜六時，常說不退轉地法輪之行。',x:'彌勒菩薩在內院不停說法，度化諸天子，令他們於無上道不再退轉。凡是往生內院的人，都能親近彌勒、聽聞正法。',sc:'up',cam:[3.4,0.25,20],hs:'hall'},
+ {n:'第六站',t:'漫長的等待',q:'閻浮提歲數五十六億萬歲，爾乃下生於閻浮提。',x:'兜率天的一天是人間四百年。彌勒菩薩在天上住滿天壽，人間已過了難以想像的時間。到「時間沙漏」親手推進看看。',sc:'up',cam:[4.2,0.9,90],hs:'kings',link:'#time'},
+ {n:'第七站',t:'下生翅頭末城',q:'',x:'彌勒從兜率天下生人間，托生在翅頭末城的婆羅門家，父名修梵摩，母名梵摩波提（另譯梵摩越）。這時大地平整如鏡，轉輪王蠰佉以正法治國。',sc:'down',cam:[0.8,0.38,80],hs:'city'},
+ {n:'第八站',t:'龍華樹下成佛',q:'',x:'彌勒見世間無常，出家學道，就在出家當天於龍華樹下成佛。龍華樹花開如龍頭，是彌勒佛的菩提樹。',sc:'down',cam:[1.6,0.25,32],hs:'tree'},
+ {n:'第九站',t:'龍華三會',q:'',x:'彌勒佛在龍華樹下三次大會說法：初會九十六億人、二會九十四億人、三會九十二億人證得阿羅漢。在釋迦佛法中布施、持戒、聞法的人，都會在這三會得度。',sc:'down',cam:[2.4,0.75,64],hs:'r1'}
+];
+const PR=[
+ {t:'持守淨戒',x:'受持五戒、八關齋戒或具足戒，身心精進，不求斷結，也能往生。經中特別說，即使只有一念之間受八戒齋，也是往生的資糧。',s:'《上生經》'},
+ {t:'修十善業',x:'行十善法（不殺、不盜、不邪淫、不妄語、不兩舌、不惡口、不綺語、不貪、不瞋、不邪見），一一思惟兜率天上的上妙快樂。',s:'《上生經》'},
+ {t:'繫念・稱名',x:'憶念彌勒菩薩的形像，稱念彌勒名號。聞名而歡喜、恭敬禮拜的人，命終如彈指頃即得往生。',s:'《上生經》'},
+ {t:'供養與勞作',x:'掃塔塗地、以香花供養、讀誦經典、修習禪定。日常護持道場的事，在經中都算功德。',s:'《上生經》'},
+ {t:'懺悔與發願',x:'過去造惡的人，若聞彌勒名號、五體投地誠心懺悔，諸惡業速得清淨。並發願往生內院、將來隨彌勒下生。',s:'《上生經》'},
+ {t:'在今生種善根',x:'下生經說，龍華三會得度的，多是在釋迦佛法中布施、持戒、供養三寶、聽聞佛法的人。今天的修行，就是將來龍華會上的因緣。',s:'《彌勒下生成佛經》'}
+];
+const QZ=[
+ {q:'朋友問：「彌勒菩薩現在在哪裡？」最符合經典的回答是？',o:['已經在人間成佛了','在兜率天內院說法','在西方極樂世界','在忉利天宮'],a:1,w:'《上生經》說彌勒菩薩現居兜率天（欲界第四天）內院，是一生補處菩薩。忉利天是欲界第二天，常被誤說。'},
+ {q:'兜率天的一晝夜，相當於人間多少年？',o:['一百年','兩百年','四百年','一千年'],a:2,w:'依《俱舍論》，欲界諸天晝夜逐層加倍：四天王天 50 年、忉利天 100 年、夜摩天 200 年、兜率天 400 年。'},
+ {q:'工作很忙的同事說：「我沒空長時間打坐，是不是跟彌勒淨土無緣？」你可以怎麼回應？',o:['是的，必須深入禪定才行','經中說聞名歡喜、恭敬禮拜、稱念名號，也能結緣往生','只能出家人才能往生','要捐很多錢才算數'],a:1,w:'《上生經》說，聞彌勒名而歡喜恭敬禮拜的人，命終即得往生；一念頃受八戒齋也是資糧。修持門檻並不高，重在真誠。'},
+ {q:'是誰發願為彌勒菩薩造善法堂，額上出寶珠，化成四十九重寶宮？',o:['帝釋天','大梵天王','大神牢度跋提','護明菩薩'],a:2,w:'經中這位大神名叫牢度跋提，他禮十方佛、發弘誓願，額上自然出寶珠，化為四十九重微妙寶宮。'},
+ {q:'龍華初會，有多少人證得阿羅漢果？',o:['九十二億','九十四億','九十六億','八萬四千'],a:2,w:'初會九十六億、二會九十四億、三會九十二億。八萬四千是彌勒下生時人間的壽命（歲）。'},
+ {q:'有人在網路上說：「彌勒明年就要下生，現在捐錢給我們才能上龍華船。」比較穩妥的看法是？',o:['趕快捐，機不可失','經中說下生時間極其久遠，這類說法要小心，可能是藉信仰斂財','彌勒已經下生在某位上師身上','只要轉發訊息就能得度'],a:1,w:'經論說的下生時間，無論哪一種算法都是億年以上。以「末世、彌勒即將降世」為號召要求金錢，在歷史上屢見不鮮，需要保持清醒。'},
+ {q:'彌勒下生成佛時，所在的城市叫什麼？',o:['舍衛城','王舍城','翅頭末城','迦毘羅衛城'],a:2,w:'《彌勒下生成佛經》說，那時轉輪聖王蠰佉治世，都城名翅頭末。舍衛、王舍、迦毘羅衛都是釋迦佛時代的地名。'},
+ {q:'為什麼彌勒菩薩被稱為「一生補處」？',o:['他只活了一生','再一生就要補上佛位、在人間成佛','他補足了佛陀遺漏的經典','他住在兜率天的補處宮'],a:1,w:'「一生補處」是說只剩最後一生，就要補佛之處成佛。釋迦佛成佛前也曾是兜率天的一生補處菩薩。'}
+];
+
+/* ---------- panel ---------- */
+const pT=$('#pT'),pS=$('#pS'),pX=$('#pX');
+function show(h){pT.textContent=h.t;pS.textContent=h.s;pX.textContent=h.x;document.querySelectorAll('.hs').forEach(b=>b.classList.toggle('on',b.dataset.id===h.id))}
+
+/* ---------- journey ---------- */
+const track=$('#track'),dots=$('#dots');
+track.innerHTML=ST.map((s,i)=>`<article class="st" id="st${i}"><div class="n">${s.n}</div><h3>${s.t}</h3>${s.q?`<q>${s.q}</q>`:''}<p>${s.x}</p><button class="go" data-i="${i}">${s.link?'去時間沙漏 ↓':'在 3D 中看 ↑'}</button></article>`).join('');
+dots.innerHTML=ST.map(()=>'<i></i>').join('');
+let cur=0;
+function setPos(i){cur=Math.max(0,Math.min(ST.length-1,i));$('#pos').textContent=`${cur+1} / ${ST.length}`;[...dots.children].forEach((d,k)=>d.classList.toggle('on',k<=cur))}
+function goSt(i){setPos(i);document.getElementById('st'+cur).scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest',inline:'start'})}
+$('#prev').onclick=()=>goSt(cur-1);$('#next').onclick=()=>goSt(cur+1);
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goSt(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();goSt(cur-1)}});
+track.addEventListener('scroll',()=>{const w=track.firstElementChild.offsetWidth+16;setPos(Math.round(track.scrollLeft/w))},{passive:true});
+setPos(0);
+
+/* ---------- time ---------- */
+const LIFE=4000*360;let days=0,auto=null;
+const fmt=n=>n>=1e8?(n/1e8).toFixed(2).replace(/\.?0+$/,'')+' 億':n>=1e4?(n/1e4).toFixed(1).replace(/\.0$/,'')+' 萬':Math.round(n).toLocaleString('zh-Hant');
+function drawT(){const y=Math.floor(days/360),d=Math.round(days%360);$('#tT').textContent=(y?y.toLocaleString('zh-Hant')+' 年 ':'')+d+' 日';$('#tH').textContent=fmt(days*400)+' 年';const p=Math.min(100,days/LIFE*100);$('#tB').style.width=p+'%';$('#tP').textContent=`彌勒菩薩在兜率天的四千天年：${p<1&&p>0?p.toFixed(3):p.toFixed(1)}%${p>=100?'　圓滿・下生人間':''}`}
+const add=n=>{days=Math.min(LIFE,days+n);drawT();if(days>=LIFE)stopA()};
+$('#t1').onclick=()=>add(1);$('#t2').onclick=()=>add(360);$('#t3').onclick=()=>add(36000);$('#t0').onclick=()=>{stopA();days=0;drawT()};
+function stopA(){clearInterval(auto);auto=null;$('#tA').textContent='▶ 自動流轉';$('#tA').setAttribute('aria-pressed','false')}
+$('#tA').onclick=()=>{if(auto)return stopA();auto=setInterval(()=>add(Math.max(1,LIFE/240)),50);$('#tA').textContent='❚❚ 暫停';$('#tA').setAttribute('aria-pressed','true')};
+drawT();
+const LAD=[['四天王天',50],['忉利天',100],['夜摩天',200],['兜率天',400],['化樂天',800],['他化自在天',1600]];
+$('#lad').innerHTML=LAD.map(([n,v])=>`<div class="${n==='兜率天'?'me':''}"><span>${n}</span><s style="width:${v/16}%"></s><span>${v} 年</span></div>`).join('');
+
+/* ---------- practice ---------- */
+$('#pg').innerHTML=PR.map(p=>`<div class="pc"><h3>${p.t}</h3><p>${p.x}</p><div class="src">${p.s}</div></div>`).join('');
+let nc=0;try{nc=+localStorage.getItem('mlj-n')||0}catch(e){}
+$('#cnt').textContent=nc;
+$('#nm').onclick=()=>{nc++;$('#cnt').textContent=nc;try{localStorage.setItem('mlj-n',nc)}catch(e){}bell()};
+
+/* ---------- quiz ---------- */
+let qi=0,score=0;
+function drawQ(){const q=QZ[qi];$('#qi').textContent=`第 ${qi+1} / ${QZ.length} 題`;$('#qs').textContent=`答對 ${score} 題`;$('#qq').textContent=q.q;$('#qo').innerHTML=q.o.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('');$('#qf').style.display='none';$('#qn').style.display='none'}
+$('#qo').onclick=e=>{const b=e.target.closest('button');if(!b||$('#qf').style.display==='block')return;const q=QZ[qi],i=+b.dataset.i;if(i===q.a)score++;[...$('#qo').children].forEach((c,k)=>{if(k===q.a)c.classList.add('ok');else if(k===i)c.classList.add('no')});$('#qf').innerHTML=`<b>${i===q.a?'答對了。':'再想想。'}</b> ${esc(q.w)}`;$('#qf').style.display='block';$('#qs').textContent=`答對 ${score} 題`;const n=$('#qn');n.style.display='inline-block';n.textContent=qi<QZ.length-1?'下一題 →':'再玩一次'};
+$('#qn').onclick=()=>{if(qi<QZ.length-1)qi++;else{qi=0;score=0}drawQ()};
+drawQ();
+
+/* ---------- sound ---------- */
+let AC=null,drone=null;
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}return AC}
+function bell(){const a=ac();if(!a)return;const t=a.currentTime;[[392,1],[784,.35],[1176,.15]].forEach(([f,v])=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12*v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+3.2);o.connect(g).connect(a.destination);o.start(t);o.stop(t+3.3)})}
+$('#snd').onclick=()=>{const a=ac();if(!a)return;a.resume&&a.resume();const b=$('#snd');if(drone){drone.g.gain.linearRampToValueAtTime(0,a.currentTime+1);const d=drone;setTimeout(()=>d.os.forEach(o=>o.stop()),1100);drone=null;b.setAttribute('aria-pressed','false');b.textContent='♪ 配樂';return}
+ const g=a.createGain();g.gain.value=0;g.connect(a.destination);const os=[110,164.81,220,277.18].map((f,i)=>{const o=a.createOscillator();o.type='sine';o.frequency.value=f;const og=a.createGain();og.gain.value=[.5,.3,.22,.1][i];const l=a.createOscillator();l.frequency.value=.05+i*.03;const lg=a.createGain();lg.gain.value=.08;l.connect(lg).connect(og.gain);o.connect(og).connect(g);o.start();l.start();return o});
+ g.gain.linearRampToValueAtTime(.09,a.currentTime+2);drone={g,os};b.setAttribute('aria-pressed','true');b.textContent='♪ 配樂中'};
+
+/* ---------- 3D ---------- */
+const stage=$('#stage'),cv=$('#cv'),hsl=$('#hsl');
+if(!window.THREE){$('#load').textContent='3D 場景無法載入，其餘內容仍可閱讀。';$('#go').hidden=true}else{
+const T=THREE;
+const R=new T.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new T.Scene();S.background=new T.Color(0x150b26);S.fog=new T.FogExp2(0x150b26,.009);
+const cam=new T.PerspectiveCamera(48,1,.1,600);
+S.add(new T.AmbientLight(0x9a86c8,.55));S.add(new T.HemisphereLight(0xffe9c0,0x2a1446,.6));
+const sun=new T.DirectionalLight(0xfff0d0,.7);sun.position.set(30,60,20);S.add(sun);
+const M=(c,e=0,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,emissive:c,emissiveIntensity:e,roughness:.45,metalness:.35},o));
+const mesh=(g,m,x=0,y=0,z=0)=>{const k=new T.Mesh(g,m);k.position.set(x,y,z);return k};
+
+/* stars */
+{const n=1800,p=new Float32Array(n*3);for(let i=0;i<n;i++){const r=160+Math.random()*120,a=Math.random()*Math.PI*2,b=Math.acos(Math.random()*1.6-.6);p[i*3]=r*Math.sin(b)*Math.cos(a);p[i*3+1]=r*Math.cos(b);p[i*3+2]=r*Math.sin(b)*Math.sin(a)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));S.add(new T.Points(g,new T.PointsMaterial({color:0xfff2cc,size:.9,transparent:true,opacity:.8,fog:false})))}
+
+function figure(sc){const g=new T.Group(),gold=M(0xf2c35c,.55,{metalness:.7,roughness:.3});
+ g.add(mesh(new T.CylinderGeometry(1.5,1.7,.7,24),gold,0,.35,0));
+ const b=mesh(new T.SphereGeometry(1,24,16),gold,0,1.6,0);b.scale.set(1,1.25,.8);g.add(b);
+ g.add(mesh(new T.SphereGeometry(.55,20,14),gold,0,3.1,0));
+ g.add(mesh(new T.SphereGeometry(.28,12,10),gold,0,3.62,0));
+ const h=mesh(new T.TorusGeometry(1.5,.07,8,48),M(0xffe3a0,1.2),0,2.9,-.7);g.add(h);
+ const h2=mesh(new T.CircleGeometry(2.3,40),new T.MeshBasicMaterial({color:0xffd27a,transparent:true,opacity:.18,side:T.DoubleSide}),0,2.4,-.9);g.add(h2);
+ g.scale.setScalar(sc);return g}
+function lotus(r,c){const g=new T.Group(),m=M(c,.35,{metalness:.1,roughness:.6});for(let k=0;k<2;k++)for(let i=0;i<12;i++){const a=i/12*Math.PI*2+k*.26,p=mesh(new T.SphereGeometry(1,12,8),m);p.scale.set(r*.28,r*.1,r*.55);p.position.set(Math.cos(a)*r*(.55-k*.18),k*.25,Math.sin(a)*r*(.55-k*.18));p.rotation.y=-a+Math.PI/2;p.rotation.x=-.5-k*.35;g.add(p)}return g}
+
+/* upper: Tushita */
+const UP=new T.Group();S.add(UP);
+const SEVEN=[0xf2c35c,0xd9dde8,0x5fb6e8,0xbfe9f2,0xf5efe0,0xe0475c,0xa0523d];
+UP.add(mesh(new T.CylinderGeometry(36,30,2.4,72),M(0x3b2864,.1),0,-1.2,0));
+for(let i=6;i>=0;i--){const r=8+i*3.6,y=(6-i)*.6;
+ UP.add(mesh(new T.CylinderGeometry(r+1.8,r+1.8,.6,72),M(i%2?0x4a3478:0x56408a,.08),0,y-.3,0));
+ const w=mesh(new T.TorusGeometry(r+1.8,.16,8,120),M(SEVEN[i],.6),0,y+.05,0);w.rotation.x=Math.PI/2;UP.add(w);
+ for(let j=0;j<7;j++){const a=j/7*Math.PI*2+i*.45,rr=r+.2,m=M(SEVEN[(i+j)%7],.18);
+  const pg=new T.Group();pg.add(mesh(new T.BoxGeometry(1.4,1.1,1.4),m,0,.55,0));const rf=mesh(new T.ConeGeometry(1.25,1,4),M(0xf2c35c,.35,{metalness:.8}),0,1.6,0);rf.rotation.y=Math.PI/4;pg.add(rf);
+  pg.position.set(Math.cos(a)*rr,y,Math.sin(a)*rr);pg.rotation.y=-a;UP.add(pg)}}
+UP.add(mesh(new T.CylinderGeometry(5,5.6,1.4,48),M(0xf2c35c,.25,{metalness:.8}),0,4.3,0));
+const lo=lotus(5,0xff9fb5);lo.position.y=5.1;UP.add(lo);
+const fig=figure(1.35);fig.position.y=5.3;UP.add(fig);
+const glow=new T.PointLight(0xffd27a,2.2,40);glow.position.set(0,10,4);UP.add(glow);
+const gods=new T.Group();UP.add(gods);
+const GC=[0xffd27a,0xff9fb5,0xe5c7ff,0xb6e3ff,0xc7ffd8];
+GC.forEach((c,i)=>{const o=mesh(new T.SphereGeometry(.7,16,12),M(c,.8));const hr=mesh(new T.TorusGeometry(1.25,.06,8,40),M(c,1.2));o.add(hr);const a=i/5*Math.PI*2;o.position.set(Math.cos(a)*21,13,Math.sin(a)*21);gods.add(o)});
+const clouds=new T.Group();UP.add(clouds);
+for(let i=0;i<26;i++){const a=i/26*Math.PI*2,c=mesh(new T.SphereGeometry(1,12,10),new T.MeshStandardMaterial({color:0xf6eeff,transparent:true,opacity:.55,roughness:1}));c.scale.set(5+Math.random()*3,1.2+Math.random(),3+Math.random()*2);c.position.set(Math.cos(a)*(37+Math.random()*4),-1.5+Math.random()*1.5,Math.sin(a)*(37+Math.random()*4));c.rotation.y=-a;clouds.add(c)}
+const pearls=(()=>{const n=420,p=new Float32Array(n*3);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,r=Math.random()*30;p[i*3]=Math.cos(a)*r;p[i*3+1]=Math.random()*30;p[i*3+2]=Math.sin(a)*r}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));const k=new T.Points(g,new T.PointsMaterial({color:0xffe2a0,size:.35,transparent:true,opacity:.9,blending:T.AdditiveBlending,depthWrite:false}));UP.add(k);return k})();
+
+/* lower: Dragon-Flower */
+const DN=new T.Group();DN.visible=false;S.add(DN);
+{const gd=mesh(new T.CircleGeometry(70,80),new T.MeshStandardMaterial({color:0x2e3d5e,metalness:.75,roughness:.18}));gd.rotation.x=-Math.PI/2;DN.add(gd)}
+const bark=M(0x6b4a33,.05,{metalness:0,roughness:.9});
+DN.add(mesh(new T.CylinderGeometry(.9,1.6,12,14),bark,0,6,0));
+const fl=new T.Group();DN.add(fl);
+for(let i=0;i<7;i++){const a=i/7*Math.PI*2,br=mesh(new T.CylinderGeometry(.25,.5,7,8),bark);br.position.set(Math.cos(a)*2.6,11.5,Math.sin(a)*2.6);br.rotation.z=Math.cos(a)*.9;br.rotation.x=-Math.sin(a)*.9;DN.add(br)}
+for(let i=0;i<70;i++){const a=Math.random()*Math.PI*2,r=2+Math.random()*7,y=11+Math.random()*7;const f=mesh(new T.SphereGeometry(.5+Math.random()*.7,10,8),M(i%3?0xf7f0ff:0xffb3c6,.45,{metalness:0,roughness:.7}),Math.cos(a)*r,y,Math.sin(a)*r);fl.add(f)}
+for(let i=0;i<40;i++){const a=Math.random()*Math.PI*2,r=1.5+Math.random()*7,f=mesh(new T.SphereGeometry(1.3,10,8),M(0x3f8a5b,.08,{metalness:0,roughness:.9}),Math.cos(a)*r,10+Math.random()*7,Math.sin(a)*r);f.scale.y=.6;fl.add(f)}
+const bud=figure(1.1);bud.position.set(0,0,5);DN.add(bud);
+const dl=new T.PointLight(0xffd27a,1.8,40);dl.position.set(0,8,9);DN.add(dl);
+function ring(n,r,c){const p=new Float32Array(n*3);for(let i=0;i<n;i++){const a=i/n*Math.PI*2+Math.random()*.004,rr=r+(Math.random()-.5)*2.4;p[i*3]=Math.cos(a)*rr;p[i*3+1]=.4+Math.random()*.4;p[i*3+2]=Math.sin(a)*rr}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));DN.add(new T.Points(g,new T.PointsMaterial({color:c,size:.42,transparent:true,opacity:.95})))}
+ring(960,14,0xffd27a);ring(940,20,0xffa95a);ring(920,26,0xff8fab);
+for(let i=0;i<24;i++){const a=i/24*Math.PI*2;const bx=mesh(new T.BoxGeometry(5,3+(i%2)*2,1.6),M(0xc9b28a,.08,{metalness:.1}),Math.cos(a)*52,1.5+(i%2),Math.sin(a)*52);bx.rotation.y=-a+Math.PI/2;DN.add(bx)}
+
+/* hotspots */
+hsl.innerHTML=HS.map(h=>`<button class="hs" data-id="${h.id}">${h.t}</button>`).join('');
+const HB=[...hsl.children];const V=new T.Vector3();
+hsl.onclick=e=>{const b=e.target.closest('.hs');if(b)show(HS.find(h=>h.id===b.dataset.id))};
+
+/* camera */
+let scn='up';const C={az:.6,el:.5,d:70},G={az:.6,el:.5,d:70},tgt=new T.Vector3(0,4,0);let idle=0;
+function setScene(s){scn=s;UP.visible=s==='up';DN.visible=s==='down';$('#bUp').setAttribute('aria-pressed',s==='up');$('#bDown').setAttribute('aria-pressed',s==='down');S.background.set(s==='up'?0x150b26:0x1b1630);S.fog.color.copy(S.background)}
+$('#bUp').onclick=()=>{setScene('up');Object.assign(G,{el:.5,d:70});show(HS[0])};
+$('#bDown').onclick=()=>{setScene('down');Object.assign(G,{el:.45,d:62});show(HS[5])};
+track.addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;const s=ST[+b.dataset.i];if(s.link){document.querySelector(s.link).scrollIntoView();return}setScene(s.sc);G.az=s.cam[0];G.el=s.cam[1];G.d=s.cam[2];idle=0;show(HS.find(h=>h.id===s.hs));$('#tusita').scrollIntoView()});
+let drag=null,pinch=0;const pts=new Map();
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag=[e.clientX,e.clientY];idle=0;cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size===2){const [a,b]=[...pts.values()],dd=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)G.d=Math.max(14,Math.min(120,G.d*pinch/dd));pinch=dd;return}
+ if(!drag)return;G.az-=(e.clientX-drag[0])*.006;G.el=Math.max(.05,Math.min(1.35,G.el+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY];idle=0});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(!pts.size){drag=null;cv.style.cursor='grab'}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();G.d=Math.max(14,Math.min(120,G.d*(1+e.deltaY*.001)))},{passive:false});
+
+const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(stage);
+let vis=true;const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting});io.observe(stage);
+const clk=new T.Clock();let first=true;
+function loop(){requestAnimationFrame(loop);if(!vis&&!first)return;const dt=Math.min(.05,clk.getDelta()),t=clk.elapsedTime;
+ idle+=dt;if(!RM&&idle>3&&!cer)G.az+=dt*.06;tick(dt,t);
+ C.az+=(G.az-C.az)*.06;C.el+=(G.el-C.el)*.06;C.d+=(G.d-C.d)*.06;
+ if(focus)tgt.lerp(focus,.06);else{const ty=scn==='up'?(C.d<30?8:4):(C.d<40?10:5);tgt.x*=.95;tgt.z*=.95;tgt.y+=(ty-tgt.y)*.05}
+ cam.position.set(tgt.x+Math.cos(C.az)*Math.cos(C.el)*C.d,tgt.y+Math.sin(C.el)*C.d,tgt.z+Math.sin(C.az)*Math.cos(C.el)*C.d);cam.lookAt(tgt);
+ if(!cer&&!RM)gRot+=dt*.08;gods.rotation.y=gRot;if(!RM){clouds.rotation.y=-t*.01;const p=pearls.geometry.attributes.position;for(let i=0;i<p.count;i++){let y=p.getY(i)+dt*1.2;if(y>30)y=0;p.setY(i,y)}p.needsUpdate=true;fl.rotation.y=Math.sin(t*.3)*.03;glow.intensity=(cer&&cur()&&cur().k==='mai'?3.8:2)+Math.sin(t*1.5)*.3}
+ R.render(S,cam);
+ const w=stage.clientWidth,h=stage.clientHeight;
+ HB.forEach((b,i)=>{const d=HS[i];if(d.sc!==scn){b.style.display='none';return}V.set(...d.p).project(cam);if(V.z>1||Math.abs(V.x)>1.05||Math.abs(V.y)>1.05){b.style.display='none';return}b.style.display='';b.style.left=((V.x+1)/2*w)+'px';b.style.top=((1-V.y)/2*h)+'px'});
+ tag(w,h);
+ if(first){first=false;const l=$('#load');l.style.opacity=0;setTimeout(()=>l.remove(),900)}}
+
+/* ---------- entry ceremony ---------- */
+const ADDR={'乾道':'善男子','坤道':'善女人','男孩':'善童子','女孩':'善童女','無':'善友'};
+const GN=['寶幢大神','花德大神','香音大神','喜樂大神','正音聲大神'];
+const NAME=k=>k==='mai'?'彌勒菩薩':k==='guide'?'引導天子':k==='you'?'你':GN[k];
+const COL=k=>k==='mai'?'#ffd27a':k==='guide'?'#bfe6ff':k==='you'?'#ff8fab':'#'+GC[k].toString(16).padStart(6,'0');
+const FX=[[0xffd27a,'rain',.5],[0xff9fb5,'rain',.95],[0xe5c7ff,'rise',.8],[0x9fdcff,'rain',.6],[0xc7ffd8,'up',.55]];
+function guided(n,g){const c=ADDR[g]||'善友';return [
+ {k:'guide',at:'mai',x:`${n}，歡迎來到兜率天！我是兜率天的引導天子，今天由我帶你走進內院。坐穩蓮花，我們出發。`},
+ {k:'guide',at:'mai',x:'前面就是善法堂。坐在蓮花寶座上的，就是一生補處的彌勒菩薩。'},
+ {k:'mai',x:`善來，${c}${n}。我是彌勒，你來得正好。讓引導天子帶你去見守護內院的五位大神吧。`},
+ {k:'guide',at:0,x:'守護內院的大神共有五位。第一位是寶幢大神，你聽，寶珠在空中自己響起來了。'},
+ {k:0,x:`${n}你好，我是寶幢大神。我從身上雨下七寶，散滿宮牆；每一顆寶珠都化成樂器，懸在空中，不用敲打就自己響起。這些聲音，是在歡迎每一顆向善的心。`},
+ {k:'guide',at:1,x:'接著是花德大神。抬頭看，花雨要落下來了。'},
+ {k:1,x:`我是花德大神。我雨下眾花，覆滿宮牆，化成花蓋與幢幡，為你引路。${c}，願你的心像這些花：柔軟、清淨，把香氣留給別人。`},
+ {k:'guide',at:2,x:'香音大神就在前面。深呼吸，聞聞栴檀的香氣。'},
+ {k:2,x:`我是香音大神。我身上流出栴檀香雲，現出百寶的顏色，繞著寶宮七圈。${n}，世間的香氣會散去，持戒的德行卻能一直留下來。`},
+ {k:'guide',at:3,x:'這位是喜樂大神。他雨下的如意寶珠，會開口說法喔。'},
+ {k:3,x:`我是喜樂大神。我雨下如意寶珠，寶珠停在幢幡上，宣說歸依佛、法、僧，也說五戒、十善與種種波羅蜜。${n}，回到人間，記得從一件小小的善事開始。`},
+ {k:'guide',at:4,x:'最後一位是正音聲大神。靜下心，仔細聽。'},
+ {k:4,x:`我是正音聲大神。我身上流出清水，水上開出蓮花，花上的天女奏出妙音，勝過一切天樂。${c}，願你常聽善語，也常說讓人安心的話。`},
+ {k:'guide',at:'mai',x:'五位大神都見過了。我們回到彌勒菩薩面前，聽他最後的囑咐。'},
+ {k:'mai',x:`${n}，我在這裡晝夜六時說法，從不疲倦。回到人間後，請用慈心對待身邊的人，持戒、行十善，有空就稱念我的名號。將來我下生人間，在龍華樹下成佛，龍華會上，我們再相見。`}]}
+function QA(n,g){const c=ADDR[g]||'善友';return {
+ mai:{hi:`善來，${c}${n}。你自己一路走到這裡，很好。想問我什麼？`,q:[
+  ['您在這裡做什麼？','我在這善法堂裡，晝夜六時為諸天子說「不退轉地法輪之行」，讓聽法的人在成佛的路上不再退轉。'],
+  ['我怎樣才能再來這裡？',`${n}，持守淨戒、修行十善，憶念我的形像、稱念我的名號。哪怕只有一念之間受持八戒齋，發願往生，命終之後就能來到這裡。`],
+  ['您什麼時候會到人間？','等我住滿兜率天的壽命，就會下生閻浮提，生在翅頭末城，在龍華樹下成佛，三次大會說法。在釋迦佛法中種過善根的人，都會在龍華會上得度。']]},
+ 0:{hi:`${n}，你來了。我是寶幢大神。想問我什麼？`,q:[
+  ['您是誰？','我是寶幢大神。我從身上雨下七寶，散在宮牆內；每顆寶珠都化成樂器，懸在空中，不用敲打就自己響起。'],
+  ['那些樂器在演奏什麼？','你仔細聽，它們讚歎的是佛、法、僧，也讚歎每一顆願意向善的心。'],
+  ['我可以怎麼修行？',`${n}，寶珠散出去，才化成樂音。你也試著把擁有的分享出去：一點時間、一句鼓勵、一份布施，都會變成美好的聲音。`]]},
+ 1:{hi:`${c}，歡迎你。我是花德大神。想問我什麼？`,q:[
+  ['您是誰？','我是花德大神。我雨下眾花，覆滿宮牆，化成花蓋，每個花蓋都有百千幢幡為人引路。'],
+  ['為什麼要用花來供養？','花開得美，也謝得快。供花是獻上恭敬心，也提醒自己：世間一切都會變化，要珍惜能修行的時光。'],
+  ['我可以怎麼修行？',`${c}，說話像花一樣柔軟，待人像花一樣恭敬。不傷人的話語，就是最好的供養。`]]},
+ 2:{hi:`${n}，聞到栴檀香了嗎？我是香音大神。想問我什麼？`,q:[
+  ['您是誰？','我是香音大神。我身上流出栴檀香雲，現出百寶的顏色，繞著寶宮七圈。'],
+  ['什麼香最好？','花香、木香只能順著風飄。持戒的德行之香，順風、逆風都能傳遍十方，所以佛經說「戒香」最殊勝。'],
+  ['我可以怎麼修行？',`${n}，好好守護五戒：不殺生、不偷盜、不邪淫、不妄語、不飲酒。守得住，你身上就有這份香氣。`]]},
+ 3:{hi:`${c}${n}，我是喜樂大神。想問我什麼？`,q:[
+  ['您是誰？','我是喜樂大神。我雨下如意寶珠，寶珠停在幢幡上，宣說歸依佛、法、僧，也說五戒、無量善法和種種波羅蜜。'],
+  ['什麼是三歸依？','歸依佛，是以覺悟的人為老師；歸依法，是以真理為道路；歸依僧，是以清淨的修行團體為同伴。這是修行的根本。'],
+  ['我可以怎麼修行？',`${c}，看到別人行善，就真心為他歡喜，這叫「隨喜」。隨喜的功德很大，而且隨時都能做。`]]},
+ 4:{hi:`${n}，靜下來聽聽水上的妙音。我是正音聲大神。想問我什麼？`,q:[
+  ['您是誰？','我是正音聲大神。我身上流出清水，水上開出蓮花，花上的天女奏出微妙的音聲，勝過一切天樂。'],
+  ['怎樣的聲音最好聽？','說法的聲音、真誠的話、安慰人的話，比任何天樂都好聽。'],
+  ['我可以怎麼修行？',`${n}，守護你的口：不說謊、不挑撥、不罵人、不說無意義的話。常說善語，就是在人間奏出妙音。`]]}}}
+let cer=false,mode='guide',focus=null,step=-1,seq=[],qa=null,who={n:'',g:''},a0=0,gRot=0,typer=null,full='',spk=null,at='gate',mv=null,seen=new Set(),asked=new Set();
+const cur=()=>({k:spk});
+const AV=new T.Group(),AB=new T.Group();AV.add(AB);
+{const m=M(0xfff1cf,.9,{metalness:.2,roughness:.4});AB.add(mesh(new T.ConeGeometry(.7,1.8,16),m,0,.9,0));AB.add(mesh(new T.SphereGeometry(.42,16,12),m,0,2.1,0));AB.add(lotus(1.6,0xffb3c6));const pl=new T.PointLight(0xfff0c0,1.2,10);pl.position.y=2;AB.add(pl)}
+AV.visible=false;UP.add(AV);
+const GD=new T.Group();{const m=M(0xbfe6ff,1);GD.add(mesh(new T.SphereGeometry(.55,16,12),m));const r=mesh(new T.TorusGeometry(.95,.05,8,36),M(0xbfe6ff,1.3));GD.add(r);GD.add(new T.PointLight(0xbfe6ff,.8,8))}GD.visible=false;UP.add(GD);
+const FXN=600,fxP=new Float32Array(FXN*3),fxV=new Float32Array(FXN*3);
+const fxG=new T.BufferGeometry();fxG.setAttribute('position',new T.Float32BufferAttribute(fxP,3));
+const fxM=new T.PointsMaterial({size:.5,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false});
+const fxp=new T.Points(fxG,fxM);fxp.frustumCulled=false;UP.add(fxp);let fxOn=0,fxMode='rain';
+function burst(c,md,sz){if(RM)return;fxM.color.set(c);fxM.size=sz;fxM.opacity=1;fxOn=9;fxMode=md;
+ for(let i=0;i<FXN;i++){const a=Math.random()*6.283,r=Math.random()*17;let x=Math.cos(a)*r,z=Math.sin(a)*r,y,vx=0,vy,vz=0;
+  if(md==='rain'){y=12+Math.random()*22;vy=-(2+Math.random()*3)}else if(md==='rise'){y=3+Math.random()*5;vy=.8+Math.random()*1.4;vx=-z*.12;vz=x*.12}else{x*=.25;z*=.25;y=5.5;vy=7+Math.random()*6;vx=x*.9;vz=z*.9}
+  fxP[i*3]=x;fxP[i*3+1]=y;fxP[i*3+2]=z;fxV[i*3]=vx;fxV[i*3+1]=vy;fxV[i*3+2]=vz}
+ fxG.attributes.position.needsUpdate=true}
+function godPos(i){const v=new T.Vector3();gods.children[i].getWorldPosition(v);return v}
+function spot(k){if(k==='gate')return new T.Vector3(Math.cos(a0)*38,1,Math.sin(a0)*38);if(k==='mai')return new T.Vector3(Math.cos(a0)*7.5,5.6,Math.sin(a0)*7.5);const v=godPos(k).multiplyScalar(16/21);v.y=11;return v}
+function camAt(k){if(k==='mai'){focus=new T.Vector3(0,4.5,0);Object.assign(G,{az:a0+.25,el:.3,d:24})}else if(k==='gate'){focus=AV.position;Object.assign(G,{az:a0,el:.3,d:26})}else{const v=godPos(k);focus=new T.Vector3(v.x*.55,v.y-5.5,v.z*.55);Object.assign(G,{az:Math.atan2(v.z,v.x)+.55,el:.22,d:30})}}
+function goTo(k,done){if(at===k){camAt(k);done&&done();return}const b=spot(k);mv={a:AV.position.clone(),b,t:0,d:RM?.01:Math.max(1.8,AV.position.distanceTo(b)/7),f:()=>{at=k;camAt(k);done&&done()}};focus=AV.position;G.az=Math.atan2(AV.position.z,AV.position.x)+.35;G.el=.3;G.d=26}
+function tick(dt,t){
+ if(mv){mv.t=Math.min(1,mv.t+dt/mv.d);const u=mv.t,e=u<.5?2*u*u:1-2*(1-u)*(1-u);AV.position.lerpVectors(mv.a,mv.b,e);AV.position.y+=Math.sin(e*Math.PI)*2.5;if(u>=1){const f=mv.f;mv=null;f()}}
+ AB.position.y=Math.sin(t*2)*.15;
+ if(GD.visible){const an=Math.atan2(AV.position.z,AV.position.x)+.25;GD.position.set(Math.cos(an)*(AV.position.length()*0+Math.hypot(AV.position.x,AV.position.z)+.5),AV.position.y+2.4+Math.sin(t*2.6)*.25,Math.sin(an)*(Math.hypot(AV.position.x,AV.position.z)+.5));GD.children[1].rotation.y=t*1.5}
+ if(fxOn>0){fxOn-=dt;for(let i=0;i<FXN;i++){const j=i*3;if(fxMode==='up')fxV[j+1]-=7*dt;fxP[j]+=fxV[j]*dt;fxP[j+1]+=fxV[j+1]*dt;fxP[j+2]+=fxV[j+2]*dt;if(fxP[j+1]<3.6){fxP[j+1]=3.6;fxV[j]=fxV[j+1]=fxV[j+2]=0}}fxG.attributes.position.needsUpdate=true;fxM.opacity=Math.min(1,fxOn/2.5)}
+ gods.children.forEach((o,i)=>o.scale.setScalar(cer&&spk===i?1.5+Math.sin(t*4)*.2:1))}
+const meEl=$('#me'),V2=new T.Vector3();
+function tag(w,h){if(!AV.visible||!AV.parent.visible){meEl.hidden=true;return}AV.getWorldPosition(V2);V2.y+=3*AV.scale.x;V2.project(cam);if(V2.z>1||Math.abs(V2.x)>1.1||Math.abs(V2.y)>1.1){meEl.hidden=true;return}meEl.hidden=false;meEl.style.left=((V2.x+1)/2*w)+'px';meEl.style.top=((1-V2.y)/2*h)+'px'}
+const entry=$('#entry'),fin=$('#fin'),dlg=$('#dlg'),dQ=$('#dQ');
+function openEntry(){if(cer)return;fin.hidden=true;try{$('#eN').value=localStorage.getItem('mlj-name')||'';const g=localStorage.getItem('mlj-g');if(g){const r=entry.querySelector(`input[value="${g}"]`);if(r)r.checked=true}}catch(e){}entry.hidden=false;$('#tusita').scrollIntoView();setTimeout(()=>$('#eN').focus({preventScroll:true}),50)}
+$('#go').onclick=openEntry;$('#fR').onclick=openEntry;$('#eX').onclick=()=>{entry.hidden=true};
+function enter(md){const n=$('#eN').value.trim().slice(0,12);if(!n){const i=$('#eN');i.placeholder='請先寫下你的名字';i.style.borderColor='#ff7f9e';i.focus();return}const g=(entry.querySelector('input[name=g]:checked')||{}).value||'無';try{localStorage.setItem('mlj-name',n);localStorage.setItem('mlj-g',g)}catch(e){}begin(n,g,md)}
+$('#eGo').onclick=()=>enter('guide');$('#eSelf').onclick=()=>enter('self');
+$('#eN').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();enter('guide')}});
+function begin(n,g,md){who={n,g};mode=md;cer=true;stage.classList.add('cer');entry.hidden=true;fin.hidden=true;seen=new Set();asked=new Set();
+ if(AV.parent!==UP)UP.add(AV);AV.scale.setScalar(1);setScene('up');a0=C.az;at='gate';mv=null;AV.position.copy(spot('gate'));AV.visible=true;GD.visible=md==='guide';meEl.textContent=n;
+ camAt('gate');idle=0;if(drone)bell();dlg.hidden=false;
+ if(md==='guide'){seq=guided(n,g);$('#dN').hidden=false;$('#dS').textContent='跳過';play(0)}else{qa=QA(n,g);$('#dN').hidden=true;$('#dS').textContent='圓滿離開';menu(true)}}
+function head(k){spk=k;$('#dW').textContent=NAME(k);$('#dC').style.color=COL(k);$('#dC').style.background=COL(k)}
+function say(x){clearInterval(typer);full=x;const el=$('#dX');el.textContent='';let i=0;if(RM){el.textContent=x;return}typer=setInterval(()=>{i+=1;el.textContent=x.slice(0,i);if(i>=x.length){clearInterval(typer);typer=null}},45)}
+let tts=false;const canT='speechSynthesis' in window;if(!canT)$('#dT').hidden=true;
+function speak(x){if(!tts||!canT)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang='zh-TW';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+$('#dT').onclick=()=>{tts=!tts;$('#dT').textContent=tts?'朗讀：開':'朗讀：關';$('#dT').setAttribute('aria-pressed',tts);if(tts)speak(full);else try{speechSynthesis.cancel()}catch(e){}};
+function line(k,x){head(k);say(x);speak(x);if(drone)bell()}
+/* guided */
+function play(i){step=i;const L=seq[i];dQ.innerHTML='';
+ if(L.k==='guide'){goTo(L.at)}else{if(mv){const f=mv.f;AV.position.copy(mv.b);mv=null;f()}camAt(L.k);if(typeof L.k==='number')burst(...FX[L.k]);if(L.k==='mai')show(HS[0])}
+ line(L.k,L.x);$('#dN').textContent=i<seq.length-1?'繼續 →':'圓滿'}
+$('#dN').onclick=()=>{if(typer){clearInterval(typer);typer=null;$('#dX').textContent=full;return}if(step<seq.length-1)play(step+1);else end()};
+$('#dS').onclick=end;
+/* self-guided */
+const KEYS=['mai',0,1,2,3,4];
+function menu(first){spk=null;head('you');const x=first?`${who.n}，你站在兜率內院的寶門前。想先去見誰？點下面的名字，或直接點畫面中的彌勒菩薩、五大神。`:'想再去見誰？點下面的名字，或直接點畫面中的人物。看夠了，就按「圓滿離開」。';say(x);speak(x);
+ dQ.innerHTML=KEYS.map(k=>`<button data-go="${k}" class="${seen.has(k)?'done':''}">${NAME(k)}${seen.has(k)?'（已拜訪）':''}</button>`).join('');if(!first)camAt(at)}
+function visit(k){if(mv)return;dQ.innerHTML='';head('you');say(`前往${NAME(k)}…`);goTo(k,()=>talk(k))}
+function talk(k){seen.add(k);if(typeof k==='number')burst(...FX[k]);if(k==='mai')show(HS[0]);line(k,qa[k].hi);opts(k)}
+function opts(k){dQ.innerHTML=qa[k].q.map((q,i)=>`<button data-q="${i}" class="${asked.has(k+'-'+i)?'done':''}">${q[0]}</button>`).join('')+'<button data-back="1">去見別人</button>'}
+dQ.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go!==undefined){const g=b.dataset.go;visit(g==='mai'?'mai':+g);return}
+ if(b.dataset.back){menu(false);return}
+ if(b.dataset.q!==undefined){const k=spk,q=qa[k].q[+b.dataset.q];asked.add(k+'-'+b.dataset.q);line(k,q[1]);opts(k)}};
+let pd=null;const ray=new T.Raycaster(),NV=new T.Vector2();
+cv.addEventListener('pointerdown',e=>{pd=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',e=>{if(!pd||!cer||mode!=='self'||mv)return;if(Math.hypot(e.clientX-pd[0],e.clientY-pd[1])>6)return;const r=cv.getBoundingClientRect();NV.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(NV,cam);
+ const hit=ray.intersectObjects([fig,lo,...gods.children],true)[0];if(!hit)return;let o=hit.object;while(o&&o.parent!==gods&&o!==fig&&o!==lo)o=o.parent;if(!o)return;const k=(o===fig||o===lo)?'mai':gods.children.indexOf(o);if(k===spk&&at===k)return;visit(k)});
+function end(){clearInterval(typer);typer=null;try{speechSynthesis.cancel()}catch(e){}if(mv){const f=mv.f;mv=null;f()}cer=false;focus=null;step=-1;spk=null;dQ.innerHTML='';dlg.hidden=true;GD.visible=false;Object.assign(G,{el:.45,d:60});
+ const c=ADDR[who.g]||'善友';$('#fN').textContent=`${who.n}，已入兜率內院`;
+ $('#fT').textContent=mode==='guide'?`${c}${who.n}跟著引導天子，聽聞了彌勒菩薩與五大神的開示，與彌勒有約：將來龍華會上再相見。`:`${c}${who.n}自己走遍內院，拜訪了 ${seen.size} 位、親口問了 ${asked.size} 個問題，與彌勒有約：將來龍華會上再相見。`;
+ $('#fM').textContent='';fin.hidden=false}
+$('#fL').onclick=()=>{fin.hidden=true;stage.classList.remove('cer');setScene('down');DN.add(AV);AV.scale.setScalar(.7);AV.position.set(10,.3,10);meEl.textContent=who.n+'・龍華初會';Object.assign(G,{az:.78,el:.4,d:46});show(HS[6])};
+$('#fC').onclick=()=>{const c=ADDR[who.g]||'善友';const x=`${who.n}（${c}）今日乘蓮花入兜率內院，聽聞彌勒菩薩與五大神開示，願龍華會上再相見。南無當來下生彌勒尊佛。`;
+ (navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>{$('#fM').textContent='已複製，可以貼給朋友。'},()=>{$('#fM').textContent=x})};
+fin.addEventListener('click',e=>{if(e.target===fin){fin.hidden=true;stage.classList.remove('cer')}});
+openEntry();
+show(HS[0]);loop();
+}
+}
+</script>
+</body>
+</html>
